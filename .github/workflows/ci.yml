@@ -58,6 +58,22 @@ jobs:
       - name: Build Java project with Maven
         run: mvn -B clean package
 
+      # Run SonarCloud scan (analyse statique du code : SAST)
+      # sonarqube-scan-action remplace sonarcloud-github-action (dépréciée).
+      # Épinglée par SHA (= v8.5.1). Le jeton passe par la variable SONAR_TOKEN
+      # (l'option -Dsonar.login du TP est dépréciée).
+      - name: SonarCloud Scan
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          projectBaseDir: .
+          args: >
+            -Dsonar.organization=${{ secrets.SONAR_ORGANIZATION }}
+            -Dsonar.projectKey=${{ secrets.SONAR_PROJECT_KEY }}
+            -Dsonar.sources=src/main/java
+            -Dsonar.java.binaries=target/classes
+
       # 5. Connexion à Docker Hub avec les secrets GitHub
       - name: Login to Docker Hub
         uses: docker/login-action@v3

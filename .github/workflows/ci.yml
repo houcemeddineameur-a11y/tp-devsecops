@@ -32,6 +32,16 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      # Upload the Gitleaks report
+      # if: always() -> s'exécute même si Gitleaks a échoué
+      # (c'est justement quand il trouve un secret qu'on veut le rapport)
+      - name: Upload Gitleaks report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gitleaks-report
+          path: results.sarif
+
       # 2. Installe Java 21 (+ cache Maven pour accélérer les prochains runs)
       - name: Set up JDK 21
         uses: actions/setup-java@v5

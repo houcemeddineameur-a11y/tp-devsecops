@@ -1,0 +1,17 @@
+# Fichiers générés par Maven (on ne versionne jamais le résultat d'un build)
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Secrets locaux
+.env
+
+# Paramètres locaux de Claude Code
+.claude/settings.local.json
